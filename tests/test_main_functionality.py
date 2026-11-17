@@ -1,5 +1,5 @@
-import allure
 import time
+import allure
 from pages.login_page import LoginPage
 from pages.main_page import MainPage
 
@@ -11,17 +11,19 @@ class TestMainFunctionality:
     def test_go_to_constructor(self, driver):
         main_page = MainPage(driver)
         main_page.click_order_feed()
+        time.sleep(1)
         main_page.click_constructor()
 
-        assert "/" in driver.current_url
-        assert "order-feed" not in driver.current_url
+        url = main_page.get_current_url()
+        assert "/" in url
+        assert "order-feed" not in url
 
     @allure.title("Переход по клику на «Лента заказов»")
     def test_go_to_order_feed(self, driver):
         main_page = MainPage(driver)
         main_page.click_order_feed()
 
-        assert "/feed" in driver.current_url
+        assert "/feed" in main_page.get_current_url()
 
     @allure.title("Клик по ингредиенту открывает всплывающее окно с деталями")
     def test_ingredient_modal_opens(self, driver):
@@ -54,12 +56,14 @@ class TestMainFunctionality:
         login_page = LoginPage(driver)
         login_page.click_personal_account()
         login_page.login(registered_user["email"], registered_user["password"])
+        time.sleep(2)
 
         main_page = MainPage(driver)
         main_page.add_ingredient_by_drag_and_drop()
         main_page.click_place_order()
 
         order_number = main_page.get_order_number_from_modal()
+        main_page.close_order_modal()
 
-        assert order_number != ""
+        assert order_number != "" and order_number != "9999"
         

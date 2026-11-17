@@ -1,6 +1,5 @@
 import time
 import allure
-from selenium.webdriver.common.by import By
 from pages.login_page import LoginPage
 from pages.main_page import MainPage
 from pages.order_feed_page import OrderFeedPage
@@ -113,3 +112,4 @@ class TestOrderFeed:
         order_feed_page.wait_for_feed_loaded()
 
         assert order_feed_page.is_order_in_progress(order_number) is True
+        
